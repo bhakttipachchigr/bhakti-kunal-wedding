@@ -1,0 +1,356 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}[hidden]{display:none!important}</style></head><body>
+<title>Bhakti & Kunal Wedding</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,700;1,800&family=Mulish:wght@400;600;700&display=swap">
+<style>
+/* Layout: one centred phone-width column: door gate, names, pheras, families, 3-tab event card, RSVP */
+:root{color-scheme:light;--ivory:#FBF5E6;--cream:#F3E8CC;--gold:#A8812F;--gold-lt:#E8C877;--maroon:#6E0F1F;--crimson:#9E1B32;--ink:#3B1A14;
+--display:"Playfair Display",Georgia,serif;--body:"Mulish",system-ui,sans-serif}
+body{background:var(--ivory);color:var(--ink);font:16px/1.65 var(--body);text-align:center;overflow-x:hidden}
+*{box-sizing:border-box}
+main{max-width:560px;margin:0 auto;padding-block:0 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance}
+h2{color:var(--maroon);font-size:1.75rem;font-weight:700}
+section{padding-block:36px 0}
+.shloka{font-family:var(--display);font-weight:700;color:var(--maroon);letter-spacing:.04em;margin:0}
+.rule{width:100%;height:30px;display:block;margin:6px 0 14px}
+svg{display:block;max-width:100%}
+.toran{width:100%;height:auto}
+.sway{transform-box:fill-box;transform-origin:50% 0;animation:sway 4s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.name{font:italic 800 clamp(3rem,15vw,4.6rem)/1.1 var(--display);color:var(--maroon)}
+.amp{font:italic 700 2rem var(--display);color:var(--gold)}
+.frame{border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:4px;border-radius:200px 200px 14px 14px;padding:44px 18px 22px;margin:14px 5px 0;background:#FFFBF0}
+.scene{width:100%;height:auto;border-radius:180px 180px 16px 16px;border:3px double var(--gold)}
+.person{background:#FFFBF0;border:1px solid var(--gold-lt);border-radius:16px;padding:20px 14px;margin-top:16px}
+.person h3{font:italic 800 2.1rem var(--display);color:var(--crimson)}
+.person p{margin:4px 0}
+.person b{display:block;color:var(--maroon)}
+.card{background:var(--maroon);color:var(--ivory);border-radius:18px;padding:8px;box-shadow:0 12px 30px #6e0f1f33;margin-top:16px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+button,.btn{font:700 .92rem var(--body);cursor:pointer;border-radius:999px}
+.tabs button{background:none;color:var(--gold-lt);border:1px solid #e8c87766;padding:10px 4px;min-height:48px;border-radius:12px;line-height:1.25}
+.tabs button[aria-selected=true]{background:var(--gold-lt);color:var(--maroon)}
+.panel{border:1px solid #e8c87788;border-radius:12px;margin-top:8px;padding:24px 16px;min-height:230px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;animation:rise .5s}
+.panel .big{font:700 1.5rem/1.35 var(--display);color:var(--gold-lt);margin:0}
+.panel p{margin:0;max-width:34ch}
+@keyframes rise{from{opacity:.2;transform:translateY(10px)}to{opacity:1;transform:none}}
+.btn{display:inline-block;background:linear-gradient(135deg,#F0D58C,#C79A3E);color:#4A0A14;border:0;padding:13px 24px;text-decoration:none;margin-top:8px}
+form{display:flex;flex-direction:column;gap:12px;text-align:left;margin-top:12px}
+label,legend{font-weight:700;color:var(--maroon)}
+input[type=text],textarea{width:100%;font:16px var(--body);color:var(--ink);padding:12px;border:1px solid var(--gold);border-radius:10px;background:#FFFDF7;margin-top:4px}
+fieldset{border:0;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+legend{margin-bottom:6px}
+.choice{border:1px solid var(--gold);border-radius:10px;padding:11px;display:flex;gap:8px;align-items:center;background:#FFFDF7}
+input[type=radio]{accent-color:var(--crimson)}
+#send{background:var(--maroon);color:var(--ivory);text-align:center;padding:15px}
+#err{color:var(--crimson);font-weight:700;margin:0;min-height:1.2em}
+.num{user-select:all;font-weight:700}
+.copy{background:none;border:1px solid var(--gold);color:var(--maroon);padding:5px 14px;margin-left:6px}
+:focus-visible{outline:3px solid #E39B16;outline-offset:2px}
+#music{position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--maroon);color:var(--gold-lt);border:2px solid var(--gold-lt);padding:10px 16px}
+#petals{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+#petals i{position:absolute;top:-24px;width:11px;height:15px;border-radius:80% 0 80% 0;opacity:.75;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(60px,110vh) rotate(520deg)}}
+/* door gate */
+#gate{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at 50% 55%,#FFE9AE,#C8902F 35%,#3A0610 80%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px calc(10px + env(safe-area-inset-bottom,0px));transition:opacity .8s}
+#gate.gone{opacity:0;pointer-events:none}
+#gate .shloka{color:#FFE7A6;font-size:clamp(1.05rem,5vw,1.5rem);text-shadow:0 2px 8px #000}
+.portal{position:relative;width:min(94vw,430px,calc((100vh - 170px)*.6));aspect-ratio:3/5;perspective:1400px}
+.leaf{position:absolute;top:0;width:50%;height:100%;transition:transform 2.4s cubic-bezier(.6,0,.25,1);filter:drop-shadow(0 8px 14px #0008)}
+.leaf svg{width:100%;height:100%}
+.leaf.l{left:0;transform-origin:left}.leaf.r{right:0;transform-origin:right}
+.open .leaf.l{transform:rotateY(-108deg)}.open .leaf.r{transform:rotateY(108deg)}
+.inside{position:absolute;inset:3% 3% 0;display:flex;flex-direction:column;justify-content:center;align-items:center;border-radius:50% 50% 0 0/22% 22% 0 0;background:radial-gradient(#FFFDF2,#F6DEA0)}
+.inside span{font:italic 800 2.2rem var(--display);color:var(--maroon)}
+#pull{position:absolute;left:50%;top:44%;transform:translateX(-50%);z-index:3;background:none;border:0;padding:0 20px;touch-action:none}
+#pull svg{animation:bob 1.8s ease-in-out infinite;filter:drop-shadow(0 3px 5px #000a)}
+@keyframes bob{50%{transform:translateY(9px)}}
+.open #pull{opacity:0;pointer-events:none;transition:opacity .4s}
+#hint{font:700 .95rem var(--body);color:#4A0A14;background:#F0D58C;border:0;padding:11px 24px}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition-duration:.01s!important}#petals{display:none}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+
+<div id="gate">
+  <p class="shloka">|| Shree Ganeshay Namah ||</p>
+  <svg class="toran" data-toran style="max-width:430px" viewBox="0 0 400 66"></svg>
+  <div class="portal" id="portal">
+    <div class="inside"><span>Bhakti</span><span>&amp;</span><span>Kunal</span></div>
+    <div class="leaf l" id="leafL"></div><div class="leaf r" id="leafR"></div>
+    <button id="pull" aria-label="Pull the golden tassel to open the doors"></button>
+  </div>
+  <button id="hint">Pull the tassel or tap to open</button>
+</div>
+
+<div id="petals" aria-hidden="true"></div>
+<button id="music" aria-pressed="false" hidden>♪ Play music</button>
+
+<main>
+  <svg class="toran" data-toran viewBox="0 0 400 66" aria-hidden="true"></svg>
+  <header class="frame">
+    <p class="shloka">|| Shree Ganeshay Namah ||</p>
+    <p>With the blessings of our elders,<br>we invite you to the wedding of</p>
+    <h1><span class="name" style="display:block">Bhakti</span><span class="amp">&amp;</span><span class="name" style="display:block">Kunal</span></h1>
+    <p><b>Sunday, 24th January 2027</b><br>Sai Palace Grand</p>
+    <div data-bouquet></div>
+  </header>
+
+  <section>
+    <h2>The Mangal Pheras</h2>
+    <svg class="rule" data-rule></svg>
+    <svg class="scene" id="scene" viewBox="0 0 400 440" role="img" aria-label="Bhakti in a dark rani pink bridal outfit and Kunal in a baby pink sherwani circling the sacred fire in a white and gold mandap decorated with white flowers"></svg>
+    <p>Seven vows around the sacred fire, and one journey together.</p>
+  </section>
+
+  <section>
+    <h2>The Couple &amp; Their Families</h2>
+    <svg class="rule" data-rule></svg>
+    <div class="person"><h3>Bhakti Pachchigar</h3><p>Daughter of</p><p><b>Akshay Navalchandra Pachchigar</b>&amp;<b>Alpa Akshay Pachchigar</b></p></div>
+    <div class="person"><h3>Kunal Sampat</h3><p>Son of</p><p><b>Manish Pravin Sampat</b>&amp;<b>Archana Manish Sampat</b></p></div>
+  </section>
+
+  <section>
+    <h2>Baraat &amp; Pheras</h2>
+    <svg class="rule" data-rule></svg>
+    <div class="card">
+      <div class="tabs" role="tablist">
+        <button role="tab" id="t0" aria-controls="p0" aria-selected="true">Date &amp; Time</button>
+        <button role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1">Venue</button>
+        <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Dress Code</button>
+      </div>
+      <div class="panel" role="tabpanel" id="p0" aria-labelledby="t0"><p class="big">Sunday<br>24th January 2027</p><p>10:30 onwards</p></div>
+      <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1" hidden><p class="big">Sai Palace Grand</p><a class="btn" href="https://share.google/3uJSQ9bmXcOfy6gYC" target="_blank" rel="noopener">Get directions</a></div>
+      <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden><p class="big">Save the pink for the couple!</p><p>Dress up in your favorite ethnic wear in any other hue.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>RSVP</h2>
+    <svg class="rule" data-rule></svg>
+    <p>Kindly send us your reply on WhatsApp.</p>
+    <form id="rsvp" novalidate>
+      <label for="guest">Your name<input type="text" id="guest" autocomplete="name"></label>
+      <fieldset><legend>Will you join us?</legend>
+        <label class="choice"><input type="radio" name="a" id="yes" value="yes" checked>Joyfully yes</label>
+        <label class="choice"><input type="radio" name="a" id="no" value="no">Sorry, can't</label>
+      </fieldset>
+      <label for="wish">Your wishes (optional)<textarea id="wish" rows="3"></textarea></label>
+      <p id="err" role="alert"></p>
+      <a class="btn" id="send" href="https://wa.me/919104790429" target="_blank" rel="noopener">Send RSVP on WhatsApp</a>
+    </form>
+    <p>WhatsApp: <span class="num">+91 91047 90429</span><button class="copy" id="copy" type="button">Copy</button></p>
+  </section>
+
+  <section>
+    <div data-bouquet></div>
+    <p>We look forward to celebrating with you.</p>
+    <p class="amp">Bhakti &amp; Kunal</p>
+  </section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const ring=(n,r,rx,ry,fill,off=0,stroke='')=>rep(n,i=>`<ellipse cx="0" cy="${-r}" rx="${rx}" ry="${ry}" fill="${fill}" ${stroke?`stroke="${stroke}" stroke-width=".6"`:''} transform="rotate(${i*360/n+off})"/>`);
+/* Indian flowers, each drawn in a 40x40 box centred on 0 */
+const flowers={
+ marigold:ring(16,12,5,7,'#E8780C')+ring(12,8,4.5,6,'#F79A0E',15)+ring(9,4,3.5,5,'#FFB81C')+'<circle r="4" fill="#F28A0A"/>',
+ rose:ring(6,9,9,9,'#8E0E2A')+ring(5,6,7,7,'#B5163A',36)+ring(4,3,5,5,'#CE2B4D',10)+'<path d="M-4 0a4 4 0 1 1 6 3a6 6 0 0 1-9-5" fill="none" stroke="#6E0F1F" stroke-width="1.6"/>',
+ lotus:[-70,-45,45,70,-22,22,0].map((a,i)=>`<path d="M0 12C-10 2-7-10 0-18C7-10 10 2 0 12Z" fill="${i<4?'#D9628C':'#EE93AE'}" stroke="#FBD5DF" transform="rotate(${a} 0 12)"/>`).join(''),
+ mogra:ring(8,9,4.5,8,'#FFFFFF',0,'#CDBF98')+ring(6,4.5,3.5,5,'#FFFDF4',30,'#CDBF98')+'<circle r="2.5" fill="#E9D58A"/>',
+ champa:ring(5,9,7,10,'#FFFBEA',0,'#D8C690')+ring(5,4,3,6,'#F7C531')+'<circle r="2" fill="#E29A12"/>',
+ hibiscus:ring(5,9,9,10,'#C4122F',0,'#E9506A')+'<circle r="4" fill="#6E0F1F"/><path d="M0 0L12-14" stroke="#F4C542" stroke-width="2"/><circle cx="12" cy="-14" r="3" fill="#F4C542"/>',
+ parijat:ring(6,10,3.8,9,'#FFFFFF',0,'#CDBF98')+'<circle r="4.5" fill="#E9690C"/>',
+ white:ring(7,10,6.5,8,'#FFFFFF',0,'#D5C9A6')+ring(5,5,4.5,6,'#FFFBF0',20,'#D5C9A6')+'<circle r="3" fill="#D9B45A"/>'
+};
+$('#defs').innerHTML=Object.entries(flowers).map(([k,v])=>`<g id="f-${k}">${v}</g>`).join('')+
+ '<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF0B8"/><stop offset=".5" stop-color="#C99B3C"/><stop offset="1" stop-color="#F1D585"/></linearGradient><linearGradient id="wood" x1="0" x2="1"><stop stop-color="#4A0713"/><stop offset=".5" stop-color="#85172A"/><stop offset="1" stop-color="#560A18"/></linearGradient>';
+const F=(n,x,y,s=1,r=0)=>`<use href="#f-${n}" transform="translate(${x} ${y}) rotate(${r}) scale(${s})"/>`;
+const leaf=(x,y,r,s=1,c='#2F6B35')=>`<path d="M0 0C8-7 18-6 24 0C18 6 8 7 0 0Z" fill="${c}" transform="translate(${x} ${y}) rotate(${r}) scale(${s})"/>`;
+
+$$('[data-toran]').forEach(s=>{let h='<path d="M0 8Q200 18 400 8" fill="none" stroke="#7A5A18" stroke-width="2"/>';
+ for(let i=0;i<=10;i++){const x=i*40,y=11+Math.sin(i/10*Math.PI)*3,long=i%2==0;
+  h+=`<g class="sway" style="animation-delay:${-i*.4}s">${leaf(x,y,68,1.1)}${leaf(x,y,112,1.1)}`+rep(long?3:2,j=>F(j%2?'mogra':'marigold',x,y+8+j*14,.4))+(long?F('rose',x,y+50,.34):'')+'</g>';
+  if(i<10)h+=F(['marigold','champa'][i%2],x+20,y+2,.45);}
+ s.innerHTML=h});
+$$('[data-bouquet]').forEach(d=>{const n=['parijat','champa','hibiscus','marigold','lotus','rose','lotus','marigold','hibiscus','champa','parijat'];
+ d.innerHTML='<svg viewBox="0 0 330 56" width="330" height="56" style="margin:8px auto 0;height:auto" aria-hidden="true">'+n.map((f,i)=>leaf(15+i*30,32,i<5?200:-20,1)+F(f,15+i*30,28,i==5?1.15:.68)).join('')+'</svg>'});
+const paisley=(x,y,s,r,c='url(#gold)',flip=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s*flip} ${s})" fill="none" stroke="${c}"><path d="M0 22C-20 20-24-6-6-16C6-23 22-22 24-32C34-8 24 22 0 22Z" stroke-width="2.4"/><path d="M0 15C-12 13-15-3-4-9C9-15 16 14 0 15Z" stroke-width="1.5"/><circle cx="-1" cy="4" r="3.5" fill="${c}"/></g>`;
+$$('[data-rule]').forEach(s=>{s.setAttribute('viewBox','0 0 300 30');s.innerHTML='<path d="M20 15H105M195 15H280" stroke="#A8812F"/>'+paisley(122,15,.36,-80,'#A8812F')+paisley(178,15,.36,80,'#A8812F',-1)+F('marigold',150,15,.65)});
+
+/* Carved door: one leaf drawn, the other mirrored */
+function door(){
+ const G='url(#gold)';
+ const peacock=`<g transform="translate(76 178)" fill="none" stroke="${G}" stroke-width="1.6">`+
+  rep(9,i=>{const a=-110+i*20;return `<g transform="rotate(${a})"><path d="M0 0Q-7-26 0-50Q7-26 0 0"/><ellipse cy="-43" rx="4.5" ry="6.5" fill="#146B62"/><circle cy="-43" r="2.2" fill="#1D2F6F"/></g>`})+
+  `<path d="M-6 22C-18 6-6-6 2 2C10 10 20 2 14-10C10-18 14-26 22-22C28-18 22-14 20-14C24 4 20 24 4 26Z" fill="${G}"/><path d="M20-24l3-9M22-23l8-6M18-24l-3-9" /><circle cx="19" cy="-20" r="1.3" fill="#4A0713"/><path d="M-2 26v12m8-13v13"/></g>`;
+ const elephant=`<g transform="translate(74 408)" fill="${G}"><path d="M-40 8C-42-24-10-32 8-22C18-34 40-28 40-8C40 8 38 22 46 28C52 32 54 24 50 22C60 20 58 40 44 38C30 36 30 14 28 6L22 8V34H10V14H-14V34H-26V12L-32 16V34H-40Z"/><path d="M12-20C-2-14 2 6 16 2" fill="none" stroke="#6E0F1F" stroke-width="2.5"/><circle cx="26" cy="-14" r="2" fill="#4A0713"/><path d="M-32-18Q-14-2 4-20L2 2Q-14 12-30 2Z" fill="#8E1B30" stroke="#FFF0B8"/><path d="M31 3q6 9 16 6" fill="none" stroke="#FFFBEA" stroke-width="3"/></g>`;
+ const panel=(y,h)=>`<rect x="14" y="${y}" width="122" height="${h}" rx="4" fill="#3F0510" stroke="${G}" stroke-width="3"/><rect x="19" y="${y+5}" width="112" height="${h-10}" fill="none" stroke="${G}" stroke-dasharray="1 4" stroke-width="2.5" stroke-linecap="round"/>`;
+ const jali=rep(6,i=>rep(3,j=>`<g transform="translate(${30+i*18} ${282+j*18})" fill="none" stroke="${G}"><path d="M0-9L9 0L0 9L-9 0Z"/><circle r="4"/></g>`));
+ return `<svg viewBox="0 0 150 500" preserveAspectRatio="none" aria-hidden="true">
+ <path d="M0 500V104Q8 98 14 82Q36 84 44 62Q70 62 82 40Q108 40 118 22Q138 18 150 2V500Z" fill="url(#wood)" stroke="${G}" stroke-width="5"/>
+ <path d="M8 492V112Q16 104 21 91Q42 92 51 71Q76 70 89 50Q113 49 124 32Q136 28 142 20V492Z" fill="none" stroke="${G}" stroke-width="1.5"/>
+ ${paisley(52,99,.62,-35)}${paisley(116,78,.62,35,G,-1)}${F('lotus',87,92,.8)}
+ ${panel(116,134)}<path d="M26 242V164Q30 132 75 122Q120 132 124 164V242" fill="none" stroke="${G}" stroke-width="2"/>${peacock}
+ <path d="M30 232q11-13 22 0t22 0t22 0t22 0" fill="none" stroke="${G}" stroke-width="2"/>
+ ${panel(262,76)}<g>${jali}</g>
+ ${panel(350,100)}${elephant}
+ ${rep(8,i=>`<path transform="translate(${16+i*17} 480)" d="M0 10C-10 2-7-9 0-15C7-9 10 2 0 10Z" fill="none" stroke="${G}" stroke-width="1.5"/>`)}
+ ${rep(13,i=>`<circle cx="4" cy="${130+i*28}" r="2.6" fill="${G}"/>`)}${rep(8,i=>`<circle cx="${18+i*17}" cy="462" r="4" fill="${G}"/>`)}
+ <g transform="translate(138 256)"><circle r="11" fill="${G}"/><circle r="6" fill="#6E0F1F"/><circle cy="14" r="9" fill="none" stroke="${G}" stroke-width="3.5"/></g></svg>`;
+}
+$('#leafL').innerHTML=door(); $('#leafR').innerHTML=door(); $('#leafR svg').style.transform='scaleX(-1)';
+$('#pull').innerHTML=`<svg width="46" height="130" viewBox="0 0 46 130"><path d="M23 0V62" stroke="url(#gold)" stroke-width="5" stroke-dasharray="6 2"/><circle cx="23" cy="68" r="12" fill="url(#gold)"/>${F('marigold',23,68,.4)}<path d="M13 78H33L42 122H4Z" fill="url(#gold)"/>${rep(8,i=>`<path d="M${15+i*2.3} 82L${6+i*4.9} 128" stroke="#8C6518" stroke-width="1.2"/>`)}<rect x="12" y="76" width="22" height="7" rx="3" fill="#9E1B32"/></svg>`;
+
+/* Pheras scene */
+function bride(){return `<g>
+ <path d="M-8-112C-34-96-36-52-40-8L-14-14C-14-60-8-82 2-100Z" fill="#B8176A" opacity=".92" stroke="#E8C877" stroke-width="2"/>
+ <path d="M-12-70C-18-45-32-20-35 0Q0 12 36 0C30-24 17-50 12-70Z" fill="#A30D5B"/>
+ <path d="M-34-6Q0 6 35-6" fill="none" stroke="#E8C877" stroke-width="7"/><path d="M-30-18Q0-7 31-18" fill="none" stroke="#E8C877" stroke-width="2" stroke-dasharray="2 4"/>
+ <path d="M-5-68L-14-5M2-68L2 1M8-68L19-5" stroke="#E8C877" stroke-width="1.3"/>
+ ${rep(7,i=>`<circle cx="${-18+i*6}" cy="${-34+(i%2)*9}" r="2" fill="#F6DC8E"/>`)}
+ <path d="M-11-100Q0-106 11-100L11-69H-12Z" fill="#8A0A4C"/><path d="M-12-72H12" stroke="#E8C877" stroke-width="4"/>
+ <path d="M-9-102C8-92 16-78 12-62" fill="none" stroke="#B8176A" stroke-width="9"/><path d="M-6-104C11-94 20-78 16-62" fill="none" stroke="#E8C877" stroke-width="1.6"/>
+ <path d="M5-96Q10-78 28-82" fill="none" stroke="#D9A07C" stroke-width="6" stroke-linecap="round"/><path d="M19-83v6M23-84v6" stroke="#E8C877" stroke-width="2.4"/>
+ <rect x="-3" y="-108" width="7" height="8" fill="#D9A07C"/><ellipse cx="2" cy="-117" rx="10" ry="12" fill="#E2AA86"/>
+ <path d="M-9-113C-14-134 10-137 13-123C6-128 0-126-2-118L-4-108Z" fill="#2A1210"/>
+ <path d="M-4-132C-24-130-25-106-18-88C-12-102-8-108-6-116C-5-125 1-129 11-128C8-133 2-134-4-132Z" fill="#B8176A" stroke="#E8C877" stroke-width="1.8"/>
+ <path d="M5-118q3-2 5 0" fill="none" stroke="#2A1210" stroke-width="1.2"/><path d="M6-110q3 2 5-1" fill="none" stroke="#A30D2F" stroke-width="1.8"/>
+ <circle cx="9" cy="-123" r="1.3" fill="#C4122F"/><circle cx="9" cy="-127" r="2.2" fill="#E8C877"/><circle cx="-2" cy="-111" r="2.8" fill="#E8C877"/>
+ <path d="M-4-102Q3-90 10-102M-6-100Q3-80 12-100" fill="none" stroke="#F1D585" stroke-width="2"/>
+ ${F('mogra',-10,-124,.22)}${F('mogra',-13,-117,.22)}</g>`}
+function groom(){return `<g>
+ <path d="M-9-40L-13-4M7-40L12-4" stroke="#FFF6EC" stroke-width="9" stroke-linecap="round"/>
+ <path d="M-20-4Q-12-10-5-3L-5 1H-19ZM6-4Q14-10 23-6Q22 1 17 1H6Z" fill="#B8892F"/>
+ <path d="M-14-104Q0-112 14-104L12-76L22-30Q0-22-21-30L-12-76Z" fill="#F6C3D0" stroke="#D99AAB"/>
+ <path d="M1-106V-27" stroke="#C99B3C" stroke-width="2"/>${rep(7,i=>`<circle cx="1" cy="${-100+i*8}" r="1.8" fill="#C99B3C"/>`)}
+ <path d="M-21-32Q0-24 22-32" fill="none" stroke="#C99B3C" stroke-width="3"/>
+ <path d="M-9-104C-14-82-4-62-12-42" fill="none" stroke="#FFF3DC" stroke-width="7"/><path d="M-6-104C-11-82-1-62-9-42" fill="none" stroke="#C99B3C" stroke-width="1.3"/>
+ <path d="M7-98Q12-78 27-82" fill="none" stroke="#EFADBF" stroke-width="7" stroke-linecap="round"/><circle cx="29" cy="-82" r="3.6" fill="#CE9270"/>
+ <rect x="-3" y="-112" width="8" height="9" fill="#CE9270"/><ellipse cx="2" cy="-121" rx="10" ry="12" fill="#D59A77"/>
+ <path d="M-9-122Q-11-110-3-109L-4-124Z" fill="#241010"/><path d="M5-122q3-2 5 0M5-114q4-2 7 1" fill="none" stroke="#241010" stroke-width="1.5"/>
+ <path d="M-12-126C-16-145 15-149 15-128Q2-134-12-126Z" fill="#F2B3C3" stroke="#C99B3C" stroke-width="1.4"/>
+ <path d="M-12-135Q0-142 13-134M-11-129Q2-141 11-139" fill="none" stroke="#D98FA3" stroke-width="1.4"/>
+ <path d="M-10-129C-22-120-18-104-25-92L-14-97C-12-108-9-114-8-122Z" fill="#F2B3C3"/>
+ <path d="M8-137Q8-155 18-156Q13-148 12-137Z" fill="#FFF3DC" stroke="#C99B3C"/><circle cx="9" cy="-136" r="3" fill="#C99B3C"/>
+ <path d="M-7-104Q1-66 12-104" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray=".1 5"/>${F('rose',2,-84,.24)}</g>`}
+(function(){
+ const s=$('#scene'), W='url(#gold)';
+ const pillar=(x,y1,y2,w)=>`<rect x="${x-w/2}" y="${y1}" width="${w}" height="${y2-y1}" fill="#FFFCF3" stroke="#C9A24C" stroke-width="1.5"/><path d="M${x-w/6} ${y1}V${y2}M${x+w/6} ${y1}V${y2}" stroke="#DCC88E"/>`+[y1,y2-9].map(y=>`<rect x="${x-w/2-4}" y="${y}" width="${w+8}" height="9" rx="2" fill="${W}"/>`).join('')+rep(Math.floor((y2-y1-24)/17),i=>F('white',x+Math.sin(i*1.7)*w*.6,y1+18+i*17,.34));
+ const swag=(x1,x2,y,d)=>rep(15,i=>{const t=i/14;return F(i%3?'mogra':'white',x1+(x2-x1)*t,y+4*d*t*(1-t),.36)});
+ let h=`<radialGradient id="sky" cx=".5" cy=".55" r=".7"><stop stop-color="#D99A4A"/><stop offset=".55" stop-color="#8E2336"/><stop offset="1" stop-color="#4A0A18"/></radialGradient><rect width="400" height="440" fill="url(#sky)"/>
+ <path d="M0 322H400V440H0Z" fill="#8A5A2C"/><ellipse cx="200" cy="370" rx="188" ry="58" fill="#FFFBEE" stroke="#C9A24C" stroke-width="3"/><ellipse cx="200" cy="370" rx="168" ry="49" fill="none" stroke="#C9A24C" stroke-dasharray="2 7" stroke-width="3" stroke-linecap="round"/>
+ ${pillar(90,150,330,13)}${pillar(310,150,330,13)}
+ <path d="M96 190Q110 150 140 152Q150 124 200 118Q250 124 260 152Q290 150 304 190" fill="none" stroke="${W}" stroke-width="5"/>
+ <path d="M70 112Q130 100 150 76Q170 52 200 40Q230 52 250 76Q270 100 330 112Z" fill="#FFFDF6" stroke="#C9A24C" stroke-width="2.5"/>
+ <path d="M200 40Q170 70 150 111M200 40V111M200 40Q230 70 250 111" fill="none" stroke="#D9BE75"/>
+ <path d="M200 40V22" stroke="${W}" stroke-width="4"/><circle cx="200" cy="29" r="7" fill="${W}"/><path d="M200 12l5 11h-10Z" fill="${W}"/>
+ <rect x="32" y="112" width="336" height="22" fill="#FFFCF2" stroke="#C9A24C" stroke-width="2.5"/>
+ ${rep(20,i=>`<path d="M${33+i*16.7} 134q8.350 18 16.700 0Z" fill="${W}"/>`)}
+ ${rep(24,i=>F(i%2?'white':'mogra',40+i*14,121,.34))}
+ ${swag(52,200,142,34)}${swag(200,348,142,34)}
+ ${[112,152,248,288].map((x,i)=>rep(i%3?7:5,j=>F('mogra',x,166+j*11,.24))+F('white',x,166+(i%3?7:5)*11+3,.35)).join('')}
+ ${pillar(44,134,382,22)}${pillar(356,134,382,22)}
+ ${[44,356].map(x=>[[0,0,.9],[-17,12,.65],[17,12,.65],[0,18,.7]].map(a=>leaf(x+a[0],384+a[1]/2,a[0]<0?200:-20)+F('white',x+a[0],382+a[1],a[2])).join('')+F('white',x,134,.8)).join('')}
+ <g id="back"></g>
+ <g id="fire"><ellipse cx="200" cy="372" rx="46" ry="12" fill="#00000018"/><path d="M174 352H226L216 374H184Z" fill="${W}" stroke="#8C6518"/><rect x="168" y="346" width="64" height="8" rx="2" fill="#9E1B32" stroke="${W}"/><circle cx="200" cy="328" r="34" fill="#FFB32B" opacity=".22"/>
+ ${[[200,'#E4570F',1.25],[188,'#F58A12',.85],[213,'#F58A12',.9],[200,'#FFD33D',.7]].map((f,i)=>`<g transform="translate(${f[0]} 347) scale(${f[2]})"><path class="fl" style="animation-delay:${-i*.23}s" d="M0 0C-18-4-16-22-4-30C-6-20 2-22 0-42C14-26 20-4 0 0Z" fill="${f[1]}"/></g>`).join('')}</g>
+ <g id="front"></g>
+ ${[[78,408],[130,424],[200,430],[270,424],[322,408]].map(([x,y],i)=>`<g transform="translate(${x} ${y})"><circle cy="-9" r="11" fill="#FFC53D" opacity=".28"/><path class="fl" style="animation-delay:${-i*.31}s" d="M0-2C-6-6-2-12 0-19C3-12 6-6 0-2Z" fill="#F58A12"/><path d="M-14-2Q0 12 14-2Q0 3-14-2Z" fill="#A6481C" stroke="#E8C877"/></g>`).join('')}
+ <style>.fl{transform-box:fill-box;transform-origin:50% 100%;animation:flick .7s ease-in-out infinite alternate}@keyframes flick{from{transform:scale(1,.9) skewX(-4deg)}to{transform:scale(.92,1.12) skewX(4deg)}}</style>`;
+ s.innerHTML=h;
+ const mk=(inner)=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=inner;return g};
+ const K=mk(groom()),B=mk(bride()),tie=mk('<path fill="none" stroke="#C4122F" stroke-width="3.5" stroke-linecap="round"/>');
+ const back=s.querySelector('#back'),front=s.querySelector('#front');
+ const pos=a=>({x:200+112*Math.cos(a),y:360+34*Math.sin(a),k:.98+.14*Math.sin(a),d:Math.sin(a)>0?-1:1});
+ function draw(a){
+  const k=pos(a),b=pos(a-1.25);
+  [[K,k],[B,b]].forEach(([g,p])=>{
+   /* turn smoothly at the sides of the circle */
+   const t=Math.max(-1,Math.min(1,p.d*Math.abs(Math.sin(p===k?a:a-1.25))*5));
+   const face=Math.abs(t)<.35?(t<0?-.35:.35):t;
+   g.setAttribute('transform',`translate(${p.x} ${p.y}) scale(${face*p.k*1.12} ${p.k*1.12})`)});
+  const my=Math.max(k.y,b.y);
+  tie.firstChild.setAttribute('d',`M${k.x} ${k.y-92*k.k}Q${(k.x+b.x)/2} ${my-48} ${b.x} ${b.y-100*b.k}`);
+  [{g:K,y:k.y},{g:B,y:b.y}].sort((m,n)=>m.y-n.y).forEach(o=>{const layer=o.y<356?back:front;layer.appendChild(o.g)});
+  (my<356?back:front).appendChild(tie);
+ }
+ let a=2.2,last=0,seen=true;
+ draw(a);
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(s);
+  let frame=0;
+  requestAnimationFrame(function tick(t){if(seen&&++frame%2){a+=Math.min(t-last,60)*.00036;last=t;draw(a)}requestAnimationFrame(tick)});
+ }
+})();
+
+/* Falling petals */
+$('#petals').innerHTML=rep(18,i=>`<i style="left:${(i*37)%100}%;background:${['#B5163A','#F79A0E','#FFFFFF','#E9708F'][i%4]};box-shadow:0 0 2px #7a5a1866;animation-duration:${9+i%7}s;animation-delay:${-(i*1.7)%14}s"></i>`);
+
+/* Original romantic melody, synthesised in the browser */
+let ac,master,timer,playing=false,step=0,when=0;
+const hz=n=>261.63*Math.pow(2,n/12);
+const tune=[ /* [semitones, beats]; null = rest */
+ [4,1],[7,.5],[9,.5],[11,1.5],[9,.5],[7,1],[9,.5],[7,.5],[4,2],
+ [2,1],[4,.5],[7,.5],[9,1.5],[7,.5],[4,1],[2,.5],[4,.5],[2,2],
+ [7,1],[11,.5],[12,.5],[14,1.5],[12,.5],[11,1],[12,.5],[11,.5],[9,2],
+ [11,.5],[9,.5],[7,1],[4,1],[7,1],[2,1],[4,.5],[2,.5],[0,2]];
+const chords=[[0,4,7],[-3,0,4],[-7,-3,0],[-5,-1,2]];
+const BEAT=.72;
+function voice(f,t,d,type,vol,att,vib){
+ const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+ if(vib){const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=5.2;lg.gain.value=f*.007;l.connect(lg).connect(o.frequency);l.start(t+.2);l.stop(t+d)}
+ o.connect(g).connect(master);o.start(t);o.stop(t+d+.05);
+}
+function thump(t,f,vol){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(f*1.7,t);o.frequency.exponentialRampToValueAtTime(f,t+.08);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+.22);o.connect(g).connect(master);o.start(t);o.stop(t+.25)}
+let beatPos=0,beatNext=0,beatTime=0;
+function schedule(){
+ while(when<ac.currentTime+.6){const [n,b]=tune[step%tune.length];
+  voice(hz(n+12),when,b*BEAT*1.08,'sine',.16,.09,true);voice(hz(n+24),when,b*BEAT,'sine',.018,.1,true);
+  when+=b*BEAT;step++}
+ while(beatTime<ac.currentTime+.6){const i=beatNext%8,c=chords[Math.floor(beatNext/8)%4],t=beatTime;
+  if(i==0)c.forEach(n=>voice(hz(n-12),t,BEAT*4.2,'triangle',.04,.5));
+  const arp=hz(c[[0,1,2,1][i%4]]+(i>3?12:0));voice(arp,t,.9,'triangle',.05,.008);voice(arp*2,t+BEAT/4,.5,'sine',.02,.008);
+  if(i%4==0)thump(t,70,.2);if(i%4==2)thump(t,150,.07);thump(t+BEAT/4,260,.025);
+  beatTime+=BEAT/2;beatNext++}
+}
+function setMusic(on){
+ try{
+  if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.8;
+   const dl=ac.createDelay(),fb=ac.createGain(),wet=ac.createGain();dl.delayTime.value=.34;fb.gain.value=.28;wet.gain.value=.28;
+   master.connect(ac.destination);master.connect(dl);dl.connect(fb).connect(dl);dl.connect(wet).connect(ac.destination)}
+  clearInterval(timer);playing=on;
+  if(on){ac.resume();step=0;beatNext=0;when=beatTime=ac.currentTime+.15;schedule();timer=setInterval(schedule,200)}else ac.suspend();
+ }catch(e){playing=false}
+ $('#music').textContent=playing?'❚❚ Pause music':'♪ Play music';$('#music').setAttribute('aria-pressed',playing);
+}
+$('#music').onclick=()=>setMusic(!playing);
+document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():playing&&ac.resume()});
+
+/* Doors */
+let opened=false;
+function openDoors(){if(opened)return;opened=true;$('#portal').classList.add('open');$('#music').hidden=false;$('#hint').style.visibility='hidden';setMusic(true);
+ setTimeout(()=>$('#gate').classList.add('gone'),2300);setTimeout(()=>$('#gate').hidden=true,3200)}
+$('#pull').onclick=openDoors;$('#hint').onclick=openDoors;
+let y0=null;const p=$('#pull');
+p.onpointerdown=e=>{y0=e.clientY;p.setPointerCapture(e.pointerId)};
+p.onpointermove=e=>{if(y0===null)return;const d=Math.max(0,Math.min(60,e.clientY-y0));p.style.marginTop=d+'px'};
+p.onpointerup=p.onpointercancel=()=>{y0=null;p.style.marginTop='0'};
+
+/* Tabs */
+const tabs=$$('[role=tab]');
+function pick(i){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',i==j);t.tabIndex=i==j?0:-1;$('#p'+j).hidden=i!=j})}
+tabs.forEach((t,i)=>{t.onclick=()=>pick(i);t.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=(i+d+3)%3;pick(n);tabs[n].focus()}}});
+
+/* RSVP */
+function link(){const n=$('#guest').value.trim(),w=$('#wish').value.trim();
+ let m=`Hello! This is ${n}. `+($('#yes').checked?'I will joyfully attend':'I am sorry, I will not be able to attend')+" Bhakti & Kunal's wedding on 24th January 2027.";
+ if(w)m+=` ${w}`;return 'https://wa.me/919104790429?text='+encodeURIComponent(m)}
+$('#rsvp').addEventListener('input',()=>{$('#send').href=link();$('#err').textContent=''});
+$('#send').addEventListener('click',e=>{if(!$('#guest').value.trim()){e.preventDefault();$('#err').textContent='Please enter your name first.';$('#guest').focus();return}$('#send').href=link()});
+$('#rsvp').onsubmit=e=>{e.preventDefault();$('#send').click()};
+$('#copy').onclick=()=>{const fail=()=>getSelection().selectAllChildren($('.num'));try{navigator.clipboard.writeText('+919104790429').then(()=>$('#copy').textContent='Copied',fail)}catch(e){fail()}};
+</script>
+</body></html>
