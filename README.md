@@ -1,1 +1,0 @@
-# bhakti-kunal-wedding
